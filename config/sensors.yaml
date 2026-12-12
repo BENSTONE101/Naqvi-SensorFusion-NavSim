@@ -1,0 +1,140 @@
+sensors:
+  lidar:
+    reference_model: "SLAMTEC RPLIDAR A1M8-R6 (Datasheet Rev. 2.1)"
+    simulation_assumption: "2D planar raycasting without glass/specular multipath"
+    enabled: true
+    min_range_m: 0.15
+    max_range_m: 12.0
+    fov_deg: 360.0
+    ray_count: 180
+    scan_frequency_hz: 5.5
+    range_noise_std_m: 0.015
+    dropout_probability: 0.02
+    invalid_reading_probability: 0.005
+    mount_x_m: 0.0
+    mount_y_m: 0.0
+    mount_yaw_rad: 0.0
+
+  depth_camera:
+    reference_model: "Intel RealSense D435 (Product Family Datasheet Rev. 016)"
+    simulation_assumption: "Simplified 2D planar multi-ray approximation, not stereo RGB-D image processing"
+    enabled: true
+    min_range_m: 0.30
+    max_range_m: 4.0
+    fov_deg: 87.0
+    ray_count: 15
+    scan_frequency_hz: 15.0
+    base_noise_std_m: 0.010
+    quadratic_noise_coeff: 0.004
+    dropout_probability: 0.03
+    invalid_reading_probability: 0.01
+    mount_x_m: 0.18
+    mount_y_m: 0.0
+    mount_yaw_rad: 0.0
+
+  ultrasonic:
+    reference_model: "HC-SR04 Ultrasonic Ranging Module"
+    simulation_assumption: "Simplified 5-ray 15-deg cone returning minimum obstacle hit; no cross-talk"
+    enabled: false
+    min_range_m: 0.02
+    max_range_m: 4.0
+    beam_cone_deg: 15.0
+    rays_per_cone: 5
+    scan_frequency_hz: 10.0
+    range_noise_std_m: 0.012
+    dropout_probability: 0.03
+    invalid_reading_probability: 0.01
+    array_mounts:
+      front:
+        enabled: true
+        x_m: 0.22
+        y_m: 0.0
+        yaw_deg: 0.0
+      front_left:
+        enabled: true
+        x_m: 0.16
+        y_m: 0.15
+        yaw_deg: 45.0
+      front_right:
+        enabled: true
+        x_m: 0.16
+        y_m: -0.15
+        yaw_deg: -45.0
+      left:
+        enabled: true
+        x_m: 0.0
+        y_m: 0.22
+        yaw_deg: 90.0
+      right:
+        enabled: true
+        x_m: 0.0
+        y_m: -0.22
+        yaw_deg: -90.0
+      rear:
+        enabled: true
+        x_m: -0.22
+        y_m: 0.0
+        yaw_deg: 180.0
+
+  imu:
+    reference_model: "InvenSense MPU-6050 (Product Specification Rev. 3.4)"
+    simulation_assumption: "2D planar accel (ax, ay) + gravity az + yaw gyro wz with bias/drift; does not provide absolute position"
+    enabled: true
+    sampling_frequency_hz: 50.0
+    accel_noise_std_mps2: 0.04
+    gyro_noise_std_radps: 0.008
+    accel_bias_mps2: 0.01
+    gyro_bias_radps: 0.002
+    gyro_bias_drift_radps_sqrt_s: 0.0005
+    dropout_probability: 0.005
+
+configurations:
+  C1:
+    label: "C1: Baseline Only"
+    description: "Wheel odometry + short-range safety bumper/baseline only (no active exteroceptive sensors)"
+    lidar: false
+    depth_camera: false
+    imu: false
+    ultrasonic: false
+  C2:
+    label: "C2: Baseline + IMU"
+    description: "Baseline odometry fused with MPU-6050-class IMU yaw rate and acceleration"
+    lidar: false
+    depth_camera: false
+    imu: true
+    ultrasonic: false
+  C3:
+    label: "C3: Baseline + LiDAR"
+    description: "Baseline odometry with 360-degree RPLIDAR A1-class range scanning"
+    lidar: true
+    depth_camera: false
+    imu: false
+    ultrasonic: false
+  C4:
+    label: "C4: Baseline + Depth Camera"
+    description: "Baseline odometry with forward-facing RealSense D435-class 2D raycast approximation"
+    lidar: false
+    depth_camera: true
+    imu: false
+    ultrasonic: false
+  C5:
+    label: "C5: Baseline + LiDAR + IMU"
+    description: "LiDAR obstacle mapping combined with IMU-stabilized heading estimation"
+    lidar: true
+    depth_camera: false
+    imu: true
+    ultrasonic: false
+  C6:
+    label: "C6: Baseline + LiDAR + Depth Camera + IMU"
+    description: "Full primary multi-sensor fusion configuration"
+    lidar: true
+    depth_camera: true
+    imu: true
+    ultrasonic: false
+  C6_US:
+    label: "Extension: C6 + Ultrasonic Array"
+    description: "Optional extension adding 6-sensor HC-SR04-class close-range ultrasonic array"
+    lidar: true
+    depth_camera: true
+    imu: true
+    ultrasonic: true

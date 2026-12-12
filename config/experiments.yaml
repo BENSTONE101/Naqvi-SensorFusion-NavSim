@@ -1,0 +1,40 @@
+experiments:
+  default_name: "Sensor Fusion Comparison Study"
+  default_configurations:
+    - "C1"
+    - "C2"
+    - "C3"
+    - "C4"
+    - "C5"
+    - "C6"
+  default_trials_per_config: 10
+  max_concurrent_simulations: 4
+  matched_seeds: true
+  base_seed: 1000
+  seed_step: 1
+  difficulty_presets:
+    sparse:
+      obstacle_count: 6
+      dynamic_ratio: 0.0
+    medium:
+      obstacle_count: 12
+      dynamic_ratio: 0.20
+    dense:
+      obstacle_count: 20
+      dynamic_ratio: 0.25
+    dynamic:
+      obstacle_count: 14
+      dynamic_ratio: 0.55
+  parameter_presets:
+    default:
+      description: "Nominal datasheet-grounded noise and medium obstacle density"
+      noise_scale: 1.0
+      dropout_scale: 1.0
+    low_noise:
+      description: "Reduced sensor noise and dropout (0.5x nominal)"
+      noise_scale: 0.5
+      dropout_scale: 0.5
+    high_noise:
+      description: "Elevated sensor noise and dropout stress test (2.5x nominal)"
+      noise_scale: 2.5
+      dropout_scale: 2.5

@@ -1,0 +1,25 @@
+navigation:
+  global_planner: "astar"
+  local_planner: "dwa"
+  grid_resolution_m: 0.10
+  safety_margin_m: 0.14
+  goal_tolerance_m: 0.55
+  path_smoothing: true
+  smoothing_weight_data: 0.45
+  smoothing_weight_smooth: 0.30
+  dwa:
+    prediction_horizon_s: 1.6
+    sim_dt_s: 0.10
+    linear_samples: 7
+    angular_samples: 15
+    weight_heading: 0.45
+    weight_clearance: 0.35
+    weight_velocity: 0.20
+    obstacle_cost_radius_m: 0.65
+  replanning:
+    cooldown_s: 0.60
+    path_deviation_threshold_m: 0.60
+    stuck_window_s: 2.5
+    stuck_distance_threshold_m: 0.08
+    emergency_stop_distance_m: 0.26
+    dynamic_threat_ttc_s: 1.5

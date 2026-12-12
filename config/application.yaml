@@ -1,0 +1,18 @@
+application:
+  name: "Multi-Sensor Fusion-Based Autonomous Navigation Simulator"
+  short_name: "MultiSensorFusionSimulator"
+  version: "1.0.0"
+  theme: "dark_engineering"
+  window_width: 1440
+  window_height: 900
+  log_level: "INFO"
+  data_dir_name: "MultiSensorFusionSimulator"
+  default_visualization:
+    simulation_speed: 1.0
+    show_sensor_rays: true
+    show_occupancy_grid: true
+    show_robot_trajectory: true
+    show_planned_route: true
+    show_local_trajectory: true
+    show_obstacle_labels: true
+    show_coordinates: true

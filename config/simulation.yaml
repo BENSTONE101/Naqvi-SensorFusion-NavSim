@@ -1,0 +1,27 @@
+simulation:
+  dt_s: 0.05
+  max_sim_time_s: 120.0
+  integration_method: "rk2_midpoint"
+  arena_width_m: 24.0
+  arena_height_m: 18.0
+  goal_x_m: 4.0
+  goal_y_m: 3.2
+  default_preset: "warehouse_paper"
+  enable_dynamic_obstacles: true
+  default_seed: 42
+  baseline_bumper_range_m: 0.35
+  randomizer:
+    min_obstacles: 6
+    max_obstacles: 18
+    min_radius_m: 0.25
+    max_radius_m: 0.70
+    min_width_m: 0.40
+    max_width_m: 1.40
+    min_height_m: 0.40
+    max_height_m: 1.40
+    min_spacing_m: 0.55
+    start_clearance_m: 1.10
+    goal_clearance_m: 1.10
+    dynamic_ratio: 0.25
+    min_dynamic_speed_mps: 0.15
+    max_dynamic_speed_mps: 0.45

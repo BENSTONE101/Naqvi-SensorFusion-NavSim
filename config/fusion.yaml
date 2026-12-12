@@ -1,0 +1,22 @@
+fusion:
+  angular_sector_deg: 5.0
+  association_radius_m: 0.35
+  mahalanobis_gate_sigma: 3.0
+  min_confidence_threshold: 0.25
+  forward_avoidance_half_angle_deg: 90.0
+  imu_complementary_alpha: 0.96
+  sensor_weights:
+    lidar: 1.0
+    depth_camera: 0.85
+    ultrasonic: 0.70
+  confidence_affects_occupancy: true
+  confidence_affects_navigation: true
+  occupancy_grid:
+    resolution_m: 0.10
+    log_odds_hit: 0.85
+    log_odds_miss: -0.40
+    log_odds_min: -4.0
+    log_odds_max: 5.0
+    occupied_threshold: 0.65
+    free_threshold: 0.35
+    decay_rate_per_sec: 0.15
